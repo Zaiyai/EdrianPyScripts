@@ -9,7 +9,6 @@ with open("email_status.json", "r", encoding="utf-8") as file:
     email_status = json.load(file)
 
 email_status_last_opened = datetime.fromisoformat(email_status["last_opened"])
-print(email_status_last_opened.strftime("%Y-%m-%d %H:%M:%S"))
 
 def is_internet_connected(host="1.1.1.1", port=53, timeout=3):
     try:
@@ -21,6 +20,7 @@ def is_internet_connected(host="1.1.1.1", port=53, timeout=3):
         return False
 
 while is_internet_connected():
+    print("Last Opened Emails: " + email_status_last_opened.strftime("%Y-%m-%d %I:%M %p"))
     answer = input("Open emails? (y/n) (s - school email only): ")
     answer = answer.lower()
 
