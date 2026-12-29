@@ -2,12 +2,14 @@ import webbrowser
 import socket
 import json
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 # Load email_status.json
 with open("email_status.json", "r", encoding="utf-8") as file:
     email_status = json.load(file)
 
 email_status_last_opened = datetime.fromisoformat(email_status["last_opened"])
+print(email_status_last_opened.strftime("%Y-%m-%d %H:%M:%S"))
 
 def is_internet_connected(host="1.1.1.1", port=53, timeout=3):
     try:
@@ -24,8 +26,10 @@ while is_internet_connected():
 
     if answer == "y":
         # Update email status to say it opened today
-        now_utc = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        now_utc = datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Manila")).isoformat()
         email_status["last_opened"] = now_utc
+        with open("email_status.json", "w", encoding="utf-8") as file:
+            json.dump(email_status, file, indent=4)
 
         webbrowser.open("https://mail.google.com/mail/u/3/#inbox") # Professional Email
         webbrowser.open("https://mail.google.com/mail/u/1/#inbox") # School Email
