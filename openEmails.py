@@ -21,18 +21,18 @@ def is_internet_connected(host="1.1.1.1", port=53, timeout=3):
     except OSError:
         return False
 
-def emails_opened_today():
+def was_opened_today():
     date_today = datetime_now.date()
     return email_status_last_opened.date() == date_today
 
-def get_date_emails_last_opened():
-    if emails_opened_today:
+def get_date_last_opened():
+    if was_opened_today:
         return "Today, " + email_status_last_opened.strftime("%I:%M %p")  
     else:
         email_status_last_opened.strftime("%Y-%m-%d %I:%M %p")
 
 while is_internet_connected():
-    print("Last Opened Emails: " + get_date_emails_last_opened())
+    print("Last Opened Emails: " + get_date_last_opened())
     answer = input("Open emails? (y/n) (s - school email only): ")
     answer = answer.lower()
 
