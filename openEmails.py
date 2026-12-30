@@ -34,7 +34,7 @@ def get_date_last_opened():
 def get_time_since_last_opened():
     time_since = datetime.now().replace(tzinfo=ZoneInfo("Asia/Manila")) - email_status_last_opened
     
-    hours_since = time_since.total_seconds() // 3600
+    hours_since = int(time_since.total_seconds() // 3600)
 
     if hours_since >= 24:
         if hours_since < 48: # if shorter than 48 hours
