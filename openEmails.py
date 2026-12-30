@@ -38,11 +38,14 @@ def get_time_since_last_opened():
         time_passed_str = hours_since + " hrs"
 
     return time_passed_str 
-    
+
+
+# On first call
+get_time_since_last_opened()
+print("Last Opened Emails:",
+        f"{get_time_since_last_opened()} ago")
+
 while is_internet_connected():
-    get_time_since_last_opened()
-    print("Last Opened Emails:",
-          f"{get_time_since_last_opened()} ago")
     
     answer = input("Open emails? (y/n) (s - school email only): ")
     answer = answer.lower()
