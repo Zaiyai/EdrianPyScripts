@@ -35,7 +35,8 @@ def get_time_since_last_opened():
             time_passed_str = str(days_since) + " days"
 
     else: # if less than 24 hours
-        time_passed_str = hours_since + " hrs"
+        minutes_since = int((time_since.total_seconds() % 3600) // 60)
+        time_passed_str = str(hours_since) + " hrs" if hours_since != 0 else str(minutes_since) + " minutes"
 
     return time_passed_str 
 
