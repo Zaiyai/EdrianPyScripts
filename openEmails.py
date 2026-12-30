@@ -31,8 +31,29 @@ def get_date_last_opened():
     else:
         email_status_last_opened.strftime("%Y-%m-%d %I:%M %p")
 
+def get_time_since_last_opened():
+    time_since = datetime.now().replace(tzinfo=ZoneInfo("Asia/Manila")) - email_status_last_opened
+    
+    hours_since = time_since.total_seconds() // 3600
+
+    if hours_since >= 24:
+        if hours_since < 48: # if shorter than 48 hours
+            time_passed_str = "1 day, " + str(hours_since - 24) + " hrs"
+        else: # if longer than 48 hours
+            days_since = hours_since // 24
+            time_passed_str = days_since + " days"
+
+    else: # if less than 24 hours
+        time_passed_str = hours_since + " hrs"
+
+    return time_passed_str 
+    
 while is_internet_connected():
-    print("Last Opened Emails: " + get_date_last_opened())
+    get_time_since_last_opened()
+    print("Last Opened Emails:",
+          get_date_last_opened(),
+          f"({get_time_since_last_opened()})")
+    
     answer = input("Open emails? (y/n) (s - school email only): ")
     answer = answer.lower()
 
