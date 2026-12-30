@@ -28,7 +28,8 @@ def get_time_since_last_opened():
 
     if hours_since >= 24:
         if hours_since < 48: # if shorter than 48 hours
-            time_passed_str = "1 day, " + str(hours_since - 24) + " hrs"
+            hours_since_yesterday = hours_since - 24
+            time_passed_str = "1 day, " + str(hours_since_yesterday) + " hrs" if hours_since_yesterday != 0 else "1 day"
         else: # if longer than 48 hours
             days_since = hours_since // 24
             time_passed_str = str(days_since) + " days"
