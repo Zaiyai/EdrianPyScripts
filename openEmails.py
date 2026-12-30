@@ -21,16 +21,6 @@ def is_internet_connected(host="1.1.1.1", port=53, timeout=3):
     except OSError:
         return False
 
-def was_opened_today():
-    date_today = datetime_now.date()
-    return email_status_last_opened.date() == date_today
-
-def get_date_last_opened():
-    if was_opened_today:
-        return "Today, " + email_status_last_opened.strftime("%I:%M %p")  
-    else:
-        email_status_last_opened.strftime("%Y-%m-%d %I:%M %p")
-
 def get_time_since_last_opened():
     time_since = datetime.now().replace(tzinfo=ZoneInfo("Asia/Manila")) - email_status_last_opened
     
@@ -41,7 +31,7 @@ def get_time_since_last_opened():
             time_passed_str = "1 day, " + str(hours_since - 24) + " hrs"
         else: # if longer than 48 hours
             days_since = hours_since // 24
-            time_passed_str = days_since + " days"
+            time_passed_str = str(days_since) + " days"
 
     else: # if less than 24 hours
         time_passed_str = hours_since + " hrs"
@@ -51,8 +41,7 @@ def get_time_since_last_opened():
 while is_internet_connected():
     get_time_since_last_opened()
     print("Last Opened Emails:",
-          get_date_last_opened(),
-          f"({get_time_since_last_opened()})")
+          f"{get_time_since_last_opened()} ago")
     
     answer = input("Open emails? (y/n) (s - school email only): ")
     answer = answer.lower()
